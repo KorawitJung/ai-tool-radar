@@ -4,7 +4,8 @@ the deploy never uses it, and its numbers are not real.
 Folder layout:
   links.json         the archive's api/links.json
   rss_history.csv    thai-trends-dashboard's data/rss_history.csv
-  wiki.json          optional {"missing": [en titles], "th": {en title: th title}, "fail": bool}
+  wiki.json          optional {"missing": [en titles], "th": {en title: th title},
+                     "redirect": {title: "Target" or "Target#Section"}, "fail": bool}
   pageviews.json     optional {"en:Title": daily base views}; absent titles answer 404
 """
 
@@ -46,8 +47,12 @@ class FixtureSession:
         if url.endswith("wikipedia.org/w/api.php"):
             if self.wiki.get("fail"):
                 return _Response(500)
-            pages = []
+            pages, redirects = [], []
             for title in params["titles"].split("|"):
+                if title in self.wiki.get("redirect", {}):
+                    target, _, frag = self.wiki["redirect"][title].partition("#")
+                    redirects.append({"from": title, "to": target, "tofragment": frag} if frag else {"from": title, "to": target})
+                    title = target
                 if title in self.wiki.get("missing", []):
                     pages.append({"title": title, "missing": True})
                     continue
@@ -55,7 +60,7 @@ class FixtureSession:
                 if title in self.wiki.get("th", {}):
                     page["langlinks"] = [{"lang": "th", "title": self.wiki["th"][title]}]
                 pages.append(page)
-            return _Response(200, json.dumps({"query": {"pages": pages}}))
+            return _Response(200, json.dumps({"query": {"pages": pages, "redirects": redirects}}))
         if "/pageviews/per-article/" in url:
             parts = url.split("/")
             lang = parts[parts.index("per-article") + 1].split(".")[0]

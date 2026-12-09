@@ -78,7 +78,8 @@ def fetch_headlines(session, today: date) -> list[dict]:
 def resolve_articles(session, titles: list[str]) -> dict[str, dict]:
     """Map each English article title to its canonical title and its Thai article, if any.
 
-    Missing articles map to {"en": None, "th": None}.
+    Missing articles map to {"en": None, "th": None}. A redirect to a section of another
+    article (Wikipedia's way of saying "no article of its own") sets "section" to that target.
     """
     result: dict[str, dict] = {}
     for i in range(0, len(titles), 50):
@@ -87,22 +88,26 @@ def resolve_articles(session, titles: list[str]) -> dict[str, dict]:
                      formatversion="2", redirects="1", prop="langlinks", lllang="th",
                      lllimit="max", titles="|".join(batch))
         query = data.get("query", {})
-        rename = {}
+        rename, fragment = {}, {}
         for step in query.get("normalized", []) + query.get("redirects", []):
             rename[step["from"]] = step["to"]
+            if step.get("tofragment"):
+                fragment[step["from"]] = f'{step["to"]}#{step["tofragment"]}'
+        
         pages = {p["title"]: p for p in query.get("pages", [])}
         for title in batch:
-            final = title
+            final, section = title, None
             for _ in range(5):
                 if final not in rename:
                     break
+                section = section or fragment.get(final)
                 final = rename[final]
             page = pages.get(final)
             if not page or page.get("missing") or page.get("invalid"):
                 result[title] = {"en": None, "th": None}
                 continue
             th = next((l["title"] for l in page.get("langlinks", []) if l.get("lang") == "th"), None)
-            result[title] = {"en": page["title"], "th": th}
+            result[title] = {"en": page["title"], "th": th, "section": section}
     return result
 
 

@@ -10,6 +10,7 @@ const TEXT = {
     cat: { chat: "แชตบอต", image: "ภาพ", video: "วิดีโอ", audio: "เสียง", code: "เขียนโค้ด", work: "ทำงาน" },
     colRank: "อันดับ", colTool: "เครื่องมือ", colScore: "คะแนน", colNews: "ข่าว 7 วัน", colViews: "ยอดเข้าชม 7 วัน", colTrend: "28 วันล่าสุด",
     newsLabel: "ข่าว", viewsLabel: "เข้าชม",
+    noWiki: "ยังไม่มีหน้า Wikipedia ของตัวเอง คะแนนจึงมาจากข่าวอย่างเดียว", noWikiShort: "ไม่มีหน้า Wiki",
     place: (n) => `อันดับ ${n}`,
     why: (t) => `${t.mentions_7d} ข่าวใน 7 วัน · ยอดเข้าชม ${pct(t.views_7d, t.views_prev_7d)}`,
     thTrend: "ติดเทรนด์ค้นหาไทย",
@@ -35,6 +36,7 @@ const TEXT = {
     cat: { chat: "Chatbots", image: "Images", video: "Video", audio: "Audio", code: "Coding", work: "Work" },
     colRank: "Rank", colTool: "Tool", colScore: "Score", colNews: "News 7d", colViews: "Views 7d", colTrend: "Last 28 days",
     newsLabel: "News", viewsLabel: "Views",
+    noWiki: "No Wikipedia article of its own yet, so the score comes from news only", noWikiShort: "no wiki page",
     place: (n) => `No. ${n}`,
     why: (t) => `${t.mentions_7d} headlines in 7 days · views ${pct(t.views_7d, t.views_prev_7d)}`,
     thTrend: "Trending in Thai search",
@@ -98,8 +100,10 @@ function spark(tool, height) {
   const top = 2, base = H * 0.72;
   const pts = views.map((v, i) => [i * step, base - (v / vMax) * (base - top)]);
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`).join("");
-  root.append(svg("path", { class: "va", d: `${line}L${W},${base}L0,${base}Z` }));
-  root.append(svg("path", { class: "v", d: line }));
+  if (tool.wiki_en) {
+    root.append(svg("path", { class: "va", d: `${line}L${W},${base}L0,${base}Z` }));
+    root.append(svg("path", { class: "v", d: line }));
+  }
   const bw = W / news.length;
   news.forEach((n, i) => {
     if (!n) return;
@@ -153,8 +157,10 @@ function renderRow(tool) {
     h("span", { class: "score" }, h("span", { class: "bar" }, h("i", { style: `width:${tool.score}%` })), String(tool.score)),
     h("span", { class: "num news", "data-label": t.newsLabel }, String(tool.mentions_7d),
       h("small", { class: tool.mentions_7d >= tool.mentions_prev_7d ? "delta up" : "delta down" }, pct(tool.mentions_7d, tool.mentions_prev_7d))),
-    h("span", { class: "num views", "data-label": t.viewsLabel }, fmt(tool.views_7d),
-      h("small", { class: tool.views_7d >= tool.views_prev_7d ? "delta up" : "delta down" }, pct(tool.views_7d, tool.views_prev_7d))),
+    tool.wiki_en
+      ? h("span", { class: "num views", "data-label": t.viewsLabel }, fmt(tool.views_7d),
+          h("small", { class: tool.views_7d >= tool.views_prev_7d ? "delta up" : "delta down" }, pct(tool.views_7d, tool.views_prev_7d)))
+      : h("span", { class: "num views", "data-label": t.viewsLabel, title: t.noWiki }, "–", h("small", {}, t.noWikiShort)),
     h("span", { class: "trend" }, spark(tool, 34)));
 
   const review = tool.review

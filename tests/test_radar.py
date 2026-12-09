@@ -19,7 +19,7 @@ def no_sleep(monkeypatch):
     monkeypatch.setattr(sources, "sleep", lambda s: None)
 
 
-def make_fixture(folder: Path, *, newest=TODAY, missing=(), wiki_fail=False, trends=True):
+def make_fixture(folder: Path, *, newest=TODAY, missing=(), wiki_fail=False, trends=True, redirect=None):
     def day(n):
         return (newest - timedelta(days=n)).isoformat()
     links = [
@@ -35,7 +35,7 @@ def make_fixture(folder: Path, *, newest=TODAY, missing=(), wiki_fail=False, tre
         (folder / "rss_history.csv").write_text(
             '"fetched_at","rank","term","traffic_text","traffic","news_title","news_url"\n'
             f'"{day(1)}T09:00:00Z",1,"chatgpt","1000+",1e+03,"x","y"\n', encoding="utf-8")
-    (folder / "wiki.json").write_text(json.dumps({"missing": list(missing), "fail": wiki_fail,
+    (folder / "wiki.json").write_text(json.dumps({"missing": list(missing), "fail": wiki_fail, "redirect": redirect or {},
                                                   "th": {"ChatGPT": "แชตจีพีที"}}), encoding="utf-8")
     (folder / "pageviews.json").write_text(json.dumps({"en:ChatGPT": 1000, "th:แชตจีพีที": 50,
                                                        "en:Claude Code": 100}), encoding="utf-8")
@@ -92,6 +92,16 @@ def test_a_failing_or_stale_source_writes_nothing(tmp_path, kwargs):
     assert not out.exists()
 
 
+def test_a_redirect_to_a_section_or_to_another_tools_article_counts_no_views(tmp_path):
+    data = run(make_fixture(tmp_path, redirect={"Claude Code": "Claude (language model)#Claude Code",
+                                                "Nano Banana": "Gemini (chatbot)"}))
+    tools = by_id(data)
+    assert tools["claude-code"]["views_7d"] == 0 and tools["claude-code"]["wiki_en"] is None
+    assert tools["nano-banana"]["views_7d"] == 0 and tools["nano-banana"]["wiki_en"] is None
+    assert any("section of Claude (language model)#Claude Code" in w for w in data["warnings"])
+    assert any("same article as gemini" in w for w in data["warnings"])
+
+
 def test_only_approved_reviews_are_published(tmp_path):
     tools = build.load_catalog()
     tools[0] = {**tools[0], "review": {**tools[0]["review"], "approved_on": "2026-12-10"}}
@@ -116,7 +126,7 @@ def test_offline_build_writes_the_shape_the_page_reads(tmp_path):
     assert {"generated_at", "sources", "tools", "warnings"} <= data.keys()
     page_fields = {"id", "name", "maker", "category", "website", "affiliate_url", "score", "rank", "rank_change",
                    "mentions_7d", "mentions_prev_7d", "views_7d", "views_prev_7d", "mentions_daily",
-                   "views_daily", "thai_trends", "headlines", "review"}
+                   "views_daily", "thai_trends", "headlines", "review", "wiki_en"}
     for t in data["tools"]:
         assert page_fields <= t.keys()
         assert len(t["views_daily"]) == len(t["mentions_daily"]) == build.SPAN

@@ -65,15 +65,22 @@ def build(session, tools: list[dict], today: date) -> dict:
     trends_end = max(date.fromisoformat(t["date"]) for t in trends)
     trend_days = set(sources.day_range(trends_end, score.WEEK))
 
-    warnings, rows = [], []
+    warnings, rows, owner = [], [], {}
     for tool in tools:
         matchers = score.compile_matchers(tool)
         mentions, hits = score.daily_mentions(matchers, headlines, news_days)
-        art = articles[tool["wiki"]]
+        art = dict(articles[tool["wiki"]])
         views = [0] * SPAN
         if art["en"] is None:
             warnings.append(f"{tool['id']}: no English Wikipedia article named '{tool['wiki']}', views count as 0")
+        elif art.get("section"):
+            warnings.append(f"{tool['id']}: '{tool['wiki']}' is only a section of {art['section']}, views count as 0")
+            art = {"en": None, "th": None}
+        elif art["en"] in owner:
+            warnings.append(f"{tool['id']}: '{tool['wiki']}' is the same article as {owner[art['en']]}'s, views count as 0")
+            art = {"en": None, "th": None}
         else:
+            owner[art["en"]] = tool["id"]
             for lang in ("en", "th"):
                 if art[lang]:
                     got = sources.fetch_pageviews(session, lang, art[lang],
