@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import time
 from datetime import date, timedelta
 from urllib.parse import quote
 
@@ -17,6 +18,9 @@ PAGEVIEWS = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
 HEADERS = {"User-Agent": "ai-tool-radar/1.0 (static dashboard built by GitHub Actions)"}
 TIMEOUT = 30
 MAX_ARCHIVE_AGE_DAYS = 3
+RETRIES = 4          # Wikimedia answers 429 when a client asks too fast
+PAUSE = 0.5          # seconds between Wikimedia calls
+sleep = time.sleep   # tests replace this
 
 
 class SourceError(RuntimeError):
@@ -24,10 +28,20 @@ class SourceError(RuntimeError):
 
 
 def _get(session, url, **params):
-    try:
-        response = session.get(url, params=params or None, headers=HEADERS, timeout=TIMEOUT)
-    except requests.RequestException as exc:
-        raise SourceError(f"{url}: {exc}") from exc
+    """GET with retries on 429 and 5xx. The last answer is returned whatever its status."""
+    for attempt in range(RETRIES):
+        try:
+            response = session.get(url, params=params or None, headers=HEADERS, timeout=TIMEOUT)
+        except requests.RequestException as exc:
+            if attempt == RETRIES - 1:
+                raise SourceError(f"{url}: {exc}") from exc
+            sleep(2 ** attempt)
+            continue
+        if response.status_code != 429 and response.status_code < 500:
+            return response
+        if attempt < RETRIES - 1:
+            wait = getattr(response, "headers", {}).get("Retry-After", "")
+            sleep(min(int(wait), 60) if wait.isdigit() else 2 ** (attempt + 1))
     return response
 
 
@@ -94,6 +108,7 @@ def resolve_articles(session, titles: list[str]) -> dict[str, dict]:
 
 def fetch_pageviews(session, lang: str, title: str, start: date, end: date) -> dict[str, int]:
     """Daily human pageviews. A 404 means the article had no recorded views, so it counts as zero."""
+    sleep(PAUSE)
     url = PAGEVIEWS.format(lang=lang, title=quote(title.replace(" ", "_"), safe=""),
                            start=start.strftime("%Y%m%d"), end=end.strftime("%Y%m%d"))
     response = _get(session, url)

@@ -14,6 +14,11 @@ from radar.offline import FixtureSession  # noqa: E402
 TODAY = date(2026, 12, 9)
 
 
+@pytest.fixture(autouse=True)
+def no_sleep(monkeypatch):
+    monkeypatch.setattr(sources, "sleep", lambda s: None)
+
+
 def make_fixture(folder: Path, *, newest=TODAY, missing=(), wiki_fail=False, trends=True):
     def day(n):
         return (newest - timedelta(days=n)).isoformat()
@@ -118,3 +123,25 @@ def test_offline_build_writes_the_shape_the_page_reads(tmp_path):
     app = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
     for field in page_fields - {"id", "name", "maker", "category", "website", "review"}:
         assert field in app, f"app.js never reads {field}"
+
+
+class Flaky:
+    """Answers 429 a few times, then 200."""
+    def __init__(self, fails):
+        self.fails, self.calls = fails, 0
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        from radar.offline import _Response
+        self.calls += 1
+        if self.calls <= self.fails:
+            r = _Response(429)
+            r.headers = {"Retry-After": "1"}
+            return r
+        return _Response(200, json.dumps({"items": [{"timestamp": "2026120700", "views": 5}]}))
+
+
+def test_rate_limits_are_retried_then_reported():
+    ok = Flaky(fails=sources.RETRIES - 1)
+    assert sources.fetch_pageviews(ok, "en", "X", TODAY, TODAY) == {"2026-12-07": 5}
+    with pytest.raises(sources.SourceError, match="429"):
+        sources.fetch_pageviews(Flaky(fails=sources.RETRIES), "en", "X", TODAY, TODAY)

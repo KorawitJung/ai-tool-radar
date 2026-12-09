@@ -20,7 +20,7 @@ from radar import sources
 
 class _Response:
     def __init__(self, status: int, body: str = ""):
-        self.status_code, self.text = status, body
+        self.status_code, self.text, self.headers = status, body, {}
 
     def json(self):
         return json.loads(self.text)
