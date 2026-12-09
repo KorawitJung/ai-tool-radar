@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tool Radar · เครื่องมือ AI ที่คนพูดถึงมากที่สุดสัปดาห์นี้</title>
+  <meta name="description" content="จัดอันดับเครื่องมือ AI ทุกวันจากจำนวนข่าวและความสนใจของคนทั่วโลก พร้อมรีวิวสั้นสำหรับมือใหม่ ภาษาไทยและอังกฤษ">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="AI Tool Radar">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16 L27 9"/><circle class="blip" cx="22" cy="12" r="2.2"/></svg>
+        <span>AI Tool Radar</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1 data-i18n="headline"></h1>
+      <p class="lede" data-i18n="lede"></p>
+      <p class="stamp" id="stamp"></p>
+    </section>
+
+    <section class="leaders" id="leaders" aria-live="polite"></section>
+
+    <section class="board">
+      <div class="board-head">
+        <h2 data-i18n="boardTitle"></h2>
+        <div class="filters" id="filters" role="group"></div>
+      </div>
+      <div class="cols" aria-hidden="true">
+        <span data-i18n="colRank"></span>
+        <span data-i18n="colTool"></span>
+        <span data-i18n="colScore"></span>
+        <span data-i18n="colNews"></span>
+        <span data-i18n="colViews"></span>
+        <span data-i18n="colTrend"></span>
+      </div>
+      <ol class="rows" id="rows"></ol>
+      <p class="empty" id="status" data-i18n="loading"></p>
+    </section>
+
+    <section class="method">
+      <h2 data-i18n="methodTitle"></h2>
+      <div class="method-grid">
+        <div><h3 data-i18n="m1Title"></h3><p data-i18n="m1"></p></div>
+        <div><h3 data-i18n="m2Title"></h3><p data-i18n="m2"></p></div>
+        <div><h3 data-i18n="m3Title"></h3><p data-i18n="m3"></p></div>
+      </div>
+      <p class="fine" data-i18n="disclosure"></p>
+      <p class="fine" data-i18n="reviewNote"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span data-i18n="sources"></span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

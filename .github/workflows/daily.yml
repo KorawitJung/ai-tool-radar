@@ -1,0 +1,41 @@
+name: Daily radar
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 07:30 Asia/Bangkok; GitHub often starts it later
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-radar
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q tests
+      # Stops with an error, and publishes nothing, if any live source fails.
+      - run: python src/radar/build.py
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: web}
+  deploy:
+    needs: build
+    # GitHub Pages on a free account needs a public repository. Until the repo is
+    # public this job is skipped and the build above still checks the data daily.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deploy
+        uses: actions/deploy-pages@v4
