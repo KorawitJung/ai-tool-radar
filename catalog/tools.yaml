@@ -1,0 +1,375 @@
+# The tools the radar tracks. One entry per tool.
+#
+# match:    regular expressions searched in news headlines. Case-sensitive unless
+#           match_ignore_case is true, so "Cursor" doesn't match "cursor".
+# wiki:     English Wikipedia article. The build follows redirects and finds the
+#           Thai article itself. A missing article shows as a warning, not a crash.
+# affiliate_url: leave empty until you join that tool's affiliate programme.
+#           When set, the site shows a "ลองใช้" button marked as a partner link.
+# review:   AI-written text. The public site shows it only after approved_on has
+#           a date. Before that, open the site with ?preview=1 to read the drafts.
+
+- id: chatgpt
+  name: ChatGPT
+  maker: OpenAI
+  category: chat
+  match: ['\bChatGPT\b']
+  wiki: ChatGPT
+  website: https://chatgpt.com
+  affiliate_url: ""
+  review:
+    th: "แชตบอตที่คนใช้มากที่สุด ถามได้แทบทุกเรื่อง ช่วยเขียน สรุป แปล และวิเคราะห์ไฟล์ได้ เหมาะเป็นเครื่องมือ AI ตัวแรก มือใหม่ควรตรวจข้อเท็จจริงสำคัญซ้ำทุกครั้ง เพราะบางครั้งตอบผิดอย่างมั่นใจ"
+    en: "The most widely used chatbot. It writes, summarises, translates and reads files, which makes it a good first AI tool. Double-check important facts, because it can be confidently wrong."
+    approved_on: null
+
+- id: claude
+  name: Claude
+  maker: Anthropic
+  category: chat
+  match: ['\bClaude\b(?! Code)']
+  wiki: Claude (language model)
+  website: https://claude.ai
+  affiliate_url: ""
+  review:
+    th: "แชตบอตที่เด่นเรื่องงานเขียนยาว อ่านเอกสารจำนวนมาก และเขียนโค้ด ภาษาไทยเป็นธรรมชาติ เหมาะกับคนที่ต้องสรุปรายงานหรือร่างอีเมลบ่อย รุ่นฟรีมีโควตาข้อความต่อวันจำกัด"
+    en: "A chatbot known for long-form writing, reading long documents and coding, with natural Thai. Good for summarising reports and drafting emails. The free plan has a daily message limit."
+    approved_on: null
+
+- id: gemini
+  name: Gemini
+  maker: Google
+  category: chat
+  match: ['\bGemini\b']
+  wiki: Gemini (chatbot)
+  website: https://gemini.google.com
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วย AI ของ Google ใช้บัญชี Gmail ได้ทันที เชื่อมกับ Gmail, Docs และ YouTube ได้ ค้นข้อมูลล่าสุดจากเว็บได้ดี เหมาะกับคนที่อยู่ในระบบ Google อยู่แล้ว"
+    en: "Google's assistant. Works with your Gmail account and connects to Gmail, Docs and YouTube, and is good at fresh web results. A natural pick if you already live in Google's apps."
+    approved_on: null
+
+- id: copilot
+  name: Microsoft Copilot
+  maker: Microsoft
+  category: chat
+  match: ['(?<!GitHub )\bCopilot\b']
+  wiki: Microsoft Copilot
+  website: https://copilot.microsoft.com
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วย AI ที่อยู่ใน Windows, Edge และ Office ใช้ฟรีด้วยบัญชี Microsoft เหมาะกับคนทำงานใน Word, Excel และ PowerPoint ฟีเจอร์ใน Office บางส่วนต้องมีแพ็กเกจเสียเงิน"
+    en: "Microsoft's assistant built into Windows, Edge and Office, free with a Microsoft account. Handy if you work in Word, Excel and PowerPoint, though some Office features need a paid plan."
+    approved_on: null
+
+- id: perplexity
+  name: Perplexity
+  maker: Perplexity AI
+  category: chat
+  match: ['\bPerplexity\b']
+  wiki: Perplexity AI
+  website: https://www.perplexity.ai
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือค้นหาที่ตอบเป็นคำตอบสรุปพร้อมลิงก์แหล่งที่มาทุกครั้ง เหมาะกับการหาข้อมูลล่าสุดและเช็กว่าข้อมูลมาจากไหน ควรกดดูแหล่งที่มาก่อนนำไปใช้ต่อ"
+    en: "A search engine that answers in summaries with source links every time. Good for fresh information and seeing where it came from. Open the sources before you reuse an answer."
+    approved_on: null
+
+- id: grok
+  name: Grok
+  maker: xAI
+  category: chat
+  match: ['\bGrok\b']
+  wiki: Grok (chatbot)
+  website: https://grok.com
+  affiliate_url: ""
+  review:
+    th: "แชตบอตจาก xAI ที่ดึงโพสต์บน X มาตอบได้ จึงตามกระแสบนโซเชียลได้เร็ว มีข่าวเรื่องเนื้อหาไม่เหมาะสมและลิขสิทธิ์อยู่บ่อย ควรระวังเมื่อใช้กับงานจริงจัง"
+    en: "xAI's chatbot. It can draw on posts from X, so it follows social trends quickly. It is often in the news over unsafe content and copyright, so take care with serious work."
+    approved_on: null
+
+- id: deepseek
+  name: DeepSeek
+  maker: DeepSeek
+  category: chat
+  match: ['\bDeepSeek\b']
+  wiki: DeepSeek
+  website: https://chat.deepseek.com
+  affiliate_url: ""
+  review:
+    th: "แชตบอตจากจีนที่เก่งคณิตศาสตร์และเหตุผลเป็นขั้นตอน ใช้ฟรี โมเดลเปิดให้ดาวน์โหลดได้ ข้อมูลที่พิมพ์ถูกเก็บบนเซิร์ฟเวอร์ในจีน จึงไม่ควรใส่ข้อมูลส่วนตัวหรือข้อมูลงาน"
+    en: "A Chinese chatbot that is strong at maths and step-by-step reasoning, free to use, with downloadable open models. Chats are stored on servers in China, so keep personal and work data out."
+    approved_on: null
+
+- id: meta-ai
+  name: Meta AI
+  maker: Meta
+  category: chat
+  match: ['\bMeta AI\b']
+  wiki: Meta AI
+  website: https://www.meta.ai
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วย AI ที่อยู่ใน Facebook, Instagram, WhatsApp และ Messenger อยู่แล้ว ไม่ต้องติดตั้งเพิ่ม ใช้ถามเร็วๆ หรือสร้างภาพในแชตได้ ความสามารถยังตามหลังแชตบอตหลักอยู่บ้าง"
+    en: "The assistant already inside Facebook, Instagram, WhatsApp and Messenger, with nothing to install. Fine for quick questions and images in chat, but behind the leading chatbots."
+    approved_on: null
+
+- id: nano-banana
+  name: Nano Banana
+  maker: Google
+  category: image
+  match: ['\bNano Banana\b']
+  wiki: Nano Banana
+  website: https://gemini.google.com
+  affiliate_url: ""
+  review:
+    th: "โมเดลสร้างและแก้ภาพของ Google ใช้ผ่านแอป Gemini สั่งแก้ภาพด้วยคำพูดได้ เช่น เปลี่ยนพื้นหลังหรือเพิ่มของในภาพ โดยหน้าคนยังเหมือนเดิม เหมาะกับมือใหม่ที่อยากแต่งรูปเร็ว"
+    en: "Google's image model, used through the Gemini app. Edit pictures by describing the change, such as a new background, while faces stay the same. Great for beginners editing photos fast."
+    approved_on: null
+
+- id: midjourney
+  name: Midjourney
+  maker: Midjourney
+  category: image
+  match: ['\bMidjourney\b']
+  wiki: Midjourney
+  website: https://www.midjourney.com
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือสร้างภาพที่ได้ภาพสวยมีสไตล์ศิลปะ นิยมในงานออกแบบและภาพประกอบ ต้องสมัครแพ็กเกจเสียเงินจึงใช้ได้ ภาพที่สร้างในแพ็กเกจพื้นฐานคนอื่นเห็นได้"
+    en: "An image generator known for striking, artistic results, popular for design and illustration. It needs a paid plan, and images made on the basic plan are visible to others."
+    approved_on: null
+
+- id: firefly
+  name: Adobe Firefly
+  maker: Adobe
+  category: image
+  match: ['\bFirefly\b']
+  wiki: Adobe Firefly
+  website: https://firefly.adobe.com
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือสร้างภาพของ Adobe ที่ฝึกจากภาพที่ได้รับอนุญาต จึงปลอดภัยเรื่องลิขสิทธิ์สำหรับงานเชิงพาณิชย์มากกว่า ทำงานร่วมกับ Photoshop ได้ดี"
+    en: "Adobe's image generator, trained on licensed images, so it is a safer choice for commercial work. Works well with Photoshop."
+    approved_on: null
+
+- id: canva
+  name: Canva
+  maker: Canva
+  category: image
+  match: ['\bCanva\b']
+  wiki: Canva
+  website: https://www.canva.com
+  affiliate_url: ""
+  review:
+    th: "เว็บออกแบบที่มีเทมเพลตจำนวนมาก พร้อมเครื่องมือ AI ช่วยสร้างภาพ ลบพื้นหลัง และเขียนข้อความ เหมาะกับการทำโพสต์โซเชียลและสไลด์โดยไม่ต้องมีพื้นฐานกราฟิก"
+    en: "A design site with a huge template library and AI tools for images, background removal and text. Ideal for social posts and slides with no design background."
+    approved_on: null
+
+- id: sora
+  name: Sora
+  maker: OpenAI
+  category: video
+  match: ['\bSora\b']
+  wiki: Sora (text-to-video model)
+  website: https://sora.com
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือสร้างวิดีโอสั้นจากข้อความของ OpenAI ได้ภาพสมจริงพร้อมเสียง มีแอปแบบฟีดวิดีโอให้แชร์ คนทั่วไปควรระวังเรื่องการใช้หน้าคนจริงและลิขสิทธิ์"
+    en: "OpenAI's text-to-video tool, with realistic clips and sound plus a video feed app for sharing. Be careful with real people's faces and copyrighted characters."
+    approved_on: null
+
+- id: veo
+  name: Veo
+  maker: Google
+  category: video
+  match: ['\bVeo\b']
+  wiki: Veo (text-to-video model)
+  website: https://gemini.google.com
+  affiliate_url: ""
+  review:
+    th: "โมเดลสร้างวิดีโอของ Google ใช้ผ่าน Gemini หรือ Flow สร้างคลิปสั้นพร้อมเสียงพูดและเสียงประกอบได้ เหมาะกับการทำคลิปสั้นลง TikTok หรือ Reels ส่วนใหญ่ต้องใช้แพ็กเกจเสียเงิน"
+    en: "Google's video model, used through Gemini or Flow. Makes short clips with dialogue and sound, good for TikTok or Reels. Most use needs a paid plan."
+    approved_on: null
+
+- id: runway
+  name: Runway
+  maker: Runway
+  category: video
+  match: ['\bRunway\b(?! of)']
+  wiki: Runway (company)
+  website: https://runwayml.com
+  affiliate_url: ""
+  review:
+    th: "ชุดเครื่องมือวิดีโอ AI สำหรับคนทำคอนเทนต์ ทั้งสร้างคลิปจากภาพ ลบวัตถุ และเปลี่ยนสไตล์วิดีโอ มีเครดิตฟรีให้ลองเล็กน้อย เหมาะกับคนที่ตัดต่อวิดีโออยู่แล้ว"
+    en: "An AI video toolkit for creators: animate images, remove objects and restyle footage. A few free credits to try. Best for people who already edit video."
+    approved_on: null
+
+- id: kling
+  name: Kling
+  maker: Kuaishou
+  category: video
+  match: ['\bKling\b']
+  wiki: Kling AI
+  website: https://klingai.com
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือสร้างวิดีโอจากจีนที่ทำให้ภาพนิ่งขยับได้สมจริง มีเครดิตฟรีรายวัน จึงเป็นทางเลือกประหยัดสำหรับคนเริ่มทำคลิป AI"
+    en: "A Chinese video generator that brings still images to life convincingly. Daily free credits make it a budget option for your first AI clips."
+    approved_on: null
+
+- id: elevenlabs
+  name: ElevenLabs
+  maker: ElevenLabs
+  category: audio
+  match: ['\bElevenLabs\b']
+  wiki: ElevenLabs
+  website: https://elevenlabs.io
+  affiliate_url: ""
+  review:
+    th: "เครื่องมือสร้างเสียงพูดจากข้อความที่เสียงเป็นธรรมชาติมาก รองรับภาษาไทย ใช้ทำเสียงบรรยายคลิปหรือพอดแคสต์ได้ ห้ามโคลนเสียงคนอื่นโดยไม่ได้รับอนุญาต"
+    en: "Text-to-speech with very natural voices, Thai included. Good for narrating clips or podcasts. Never clone someone's voice without permission."
+    approved_on: null
+
+- id: suno
+  name: Suno
+  maker: Suno
+  category: audio
+  match: ['\bSuno\b']
+  wiki: Suno AI
+  website: https://suno.com
+  affiliate_url: ""
+  review:
+    th: "สร้างเพลงทั้งเพลงพร้อมเนื้อร้องจากคำบรรยายสั้นๆ ร้องภาษาไทยได้ สนุกสำหรับลองเล่น ถ้าจะใช้เชิงพาณิชย์ต้องดูเงื่อนไขแพ็กเกจให้ดี"
+    en: "Makes whole songs with vocals from a short description, Thai lyrics included. Fun to play with. Check the plan's terms before any commercial use."
+    approved_on: null
+
+- id: claude-code
+  name: Claude Code
+  maker: Anthropic
+  category: code
+  match: ['\bClaude Code\b']
+  wiki: Claude Code
+  website: https://claude.com/product/claude-code
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วยเขียนโค้ดที่ทำงานเองได้ทั้งโปรเจกต์ อ่านโค้ด แก้ไฟล์ และรันเทสให้ เหมาะกับคนที่เริ่มเขียนโปรแกรมแล้วอยากได้ผู้ช่วย ต้องใช้แพ็กเกจเสียเงินของ Claude"
+    en: "A coding agent that works across a whole project: it reads code, edits files and runs tests. Suits people who already code a little. Needs a paid Claude plan."
+    approved_on: null
+
+- id: codex
+  name: Codex
+  maker: OpenAI
+  category: code
+  match: ['\bCodex\b']
+  wiki: OpenAI Codex
+  website: https://openai.com/codex
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วยเขียนโค้ดของ OpenAI สั่งงานได้ทั้งใน ChatGPT และในเครื่อง ให้แก้บั๊กหรือเพิ่มฟีเจอร์แล้วส่งผลกลับมาให้ตรวจ ใช้ได้กับแพ็กเกจ ChatGPT แบบเสียเงิน"
+    en: "OpenAI's coding agent, used inside ChatGPT or on your computer. Ask it to fix a bug or add a feature and review what it returns. Comes with paid ChatGPT plans."
+    approved_on: null
+
+- id: github-copilot
+  name: GitHub Copilot
+  maker: GitHub
+  category: code
+  match: ['\bGitHub Copilot\b']
+  wiki: GitHub Copilot
+  website: https://github.com/features/copilot
+  affiliate_url: ""
+  review:
+    th: "ผู้ช่วยเติมโค้ดอัตโนมัติใน VS Code และโปรแกรมเขียนโค้ดอื่นๆ มีแพ็กเกจฟรีแบบจำกัด และฟรีสำหรับนักศึกษาที่ยืนยันตัวตน"
+    en: "Code completion inside VS Code and other editors. There is a limited free plan, and it is free for verified students."
+    approved_on: null
+
+- id: cursor
+  name: Cursor
+  maker: Anysphere
+  category: code
+  match: ['\bCursor\b']
+  wiki: Cursor (code editor)
+  website: https://cursor.com
+  affiliate_url: ""
+  review:
+    th: "โปรแกรมเขียนโค้ดที่มี AI อยู่ในตัว หน้าตาเหมือน VS Code สั่งแก้หลายไฟล์พร้อมกันได้ด้วยคำพูด นิยมมากในหมู่นักพัฒนา มีแพ็กเกจฟรีให้ลอง"
+    en: "A code editor with AI built in. It looks like VS Code and can edit many files from one request. Very popular with developers, with a free plan to try."
+    approved_on: null
+
+- id: lovable
+  name: Lovable
+  maker: Lovable
+  category: code
+  match: ['\bLovable\b']
+  wiki: Lovable (company)
+  website: https://lovable.dev
+  affiliate_url: ""
+  review:
+    th: "สร้างเว็บหรือแอปจากการพิมพ์อธิบายโดยไม่ต้องเขียนโค้ด เหมาะกับคนที่อยากทำต้นแบบไอเดียเร็วๆ งานที่ซับซ้อนขึ้นยังต้องมีคนที่เข้าใจโค้ดช่วยดู"
+    en: "Builds websites and apps from a written description, no coding needed. Great for quick prototypes. Bigger projects still need someone who understands code."
+    approved_on: null
+
+- id: replit
+  name: Replit
+  maker: Replit
+  category: code
+  match: ['\bReplit\b']
+  wiki: Replit
+  website: https://replit.com
+  affiliate_url: ""
+  review:
+    th: "เขียน รัน และเผยแพร่แอปบนเบราว์เซอร์ได้ในที่เดียว มี AI Agent ช่วยสร้างแอปจากคำสั่ง เหมาะกับการเรียนเขียนโปรแกรมโดยไม่ต้องติดตั้งอะไร"
+    en: "Write, run and publish apps in the browser, with an AI agent that builds from a prompt. Good for learning to code with nothing to install."
+    approved_on: null
+
+- id: notebooklm
+  name: NotebookLM
+  maker: Google
+  category: work
+  match: ['\bNotebookLM\b']
+  wiki: NotebookLM
+  website: https://notebooklm.google.com
+  affiliate_url: ""
+  review:
+    th: "อัปโหลดเอกสาร PDF หรือลิงก์ YouTube แล้วถามคำถามจากเนื้อหานั้นได้ ทำสรุปเป็นพอดแคสต์เสียงได้ด้วย เหมาะกับนักเรียนและคนที่ต้องอ่านเยอะ ใช้ฟรี"
+    en: "Upload PDFs or YouTube links and ask questions about them, or turn them into an audio overview. Great for students and heavy readers, and free."
+    approved_on: null
+
+- id: notion
+  name: Notion AI
+  maker: Notion
+  category: work
+  match: ['\bNotion\b']
+  wiki: Notion (productivity software)
+  website: https://www.notion.com
+  affiliate_url: ""
+  review:
+    th: "แอปจดโน้ตและจัดการงานที่มี AI ช่วยสรุปประชุม เขียนร่าง และค้นข้อมูลในโน้ตของทีม เหมาะกับคนที่ใช้ Notion อยู่แล้ว ฟีเจอร์ AI เต็มรูปแบบอยู่ในแพ็กเกจเสียเงิน"
+    en: "A notes and project app whose AI summarises meetings, drafts text and searches your team's notes. Best if you already use Notion; full AI is on paid plans."
+    approved_on: null
+
+- id: grammarly
+  name: Grammarly
+  maker: Grammarly
+  category: work
+  match: ['\bGrammarly\b']
+  wiki: Grammarly
+  website: https://www.grammarly.com
+  affiliate_url: ""
+  review:
+    th: "ตัวช่วยตรวจไวยากรณ์และปรับสำนวนภาษาอังกฤษในทุกเว็บ เหมาะกับคนไทยที่ต้องเขียนอีเมลหรือรายงานเป็นภาษาอังกฤษ รุ่นฟรีตรวจคำผิดพื้นฐานได้"
+    en: "Grammar and tone checks for English across the web. Ideal for Thai speakers writing English emails or reports; the free version covers the basics."
+    approved_on: null
+
+- id: character-ai
+  name: Character.AI
+  maker: Character Technologies
+  category: chat
+  match: ['\bCharacter\.?AI\b']
+  match_ignore_case: true
+  wiki: Character.ai
+  website: https://character.ai
+  affiliate_url: ""
+  review:
+    th: "แชตกับตัวละคร AI ที่ผู้ใช้สร้างขึ้น ใช้เพื่อความบันเทิงหรือฝึกภาษา มีข่าวเรื่องความปลอดภัยของผู้ใช้อายุน้อย ผู้ปกครองควรดูแลการใช้งานของเด็ก"
+    en: "Chat with AI characters made by other users, for fun or language practice. It has faced safety concerns about young users, so parents should supervise children."
+    approved_on: null
